@@ -42,4 +42,4 @@ def test_send_email(page):
     button.click()
     notice = page.locator("div.notice.success")
     expect(notice).to_be_visible()
-    expect(notice).to_have_text("Nie udało się wysłać wiadomości")
+    expect(notice).to_have_text("Udało się wysłać wiadomości")
