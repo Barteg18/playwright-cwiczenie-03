@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$errors) {
         $statement = $pdo->prepare('INSERT INTO contact_messages (sender_name, sender_email, topic, message_body) VALUES (:name, :email, :topic, :message)');
         $statement->execute(['name' => $name, 'email' => $email, 'topic' => $topic, 'message' => $message]);
-        $successMessage = 'Nie udało się wysłać wiadomości';
+        $successMessage = 'Udało się wysłać wiadomości';
         $name = $email = $topic = $message = '';
     }
 }
