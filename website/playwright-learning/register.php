@@ -25,8 +25,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!filter_var($formData['email_address'], FILTER_VALIDATE_EMAIL)) {
         $errors[] = 'Podaj prawidłowy adres e-mail';
     }
-    if (strlen($formData['new_password']) < 4) {
-        $errors[] = 'Hasło musi mieć co najmniej 4 znaki';
+    if (strlen($formData['new_password']) < 8) {
+        $errors[] = 'Hasło musi mieć co najmniej 8 znaki';
     }
     if (!in_array($formData['account_type'], ['student', 'teacher', 'other'], true)) {
         $errors[] = 'Wybierz typ konta';
@@ -34,7 +34,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!in_array($formData['city_code'], ['jelenia-gora', 'wroclaw', 'other'], true)) {
         $errors[] = 'Wybierz miasto';
     }
-    // Celowo pominięto sprawdzenie akceptacji regulaminu.
+    if (!$termsAccepted) {
+        $errors[] = 'Zaakceptuj regulamin';
+    }
 
     if (!$errors) {
         $check = $pdo->prepare('SELECT id FROM registrations WHERE email = :email LIMIT 1');
